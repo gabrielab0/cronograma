@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronograma de Inglês B2 → C1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .filter-section {
+            padding: 30px 20px;
+            background: #f8f9fa;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .content {
+            padding: 40px 20px;
+        }
+
+        .cronograma-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .dia-card {
+            background: white;
+            border-left: 5px solid #667eea;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dia-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .dia-card.hidden {
+            display: none;
+        }
+
+        .dia-numero {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .dia-titulo {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .dia-titulo h2 {
+            font-weight: 700;
+        }
+
+        .atividades-list {
+            list-style: none;
+        }
+
+        .atividade-item {
+            padding: 10px 0;
+            padding-left: 25px;
+            color: #555;
+            position: relative;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .atividade-item:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .atividade-item:nth-child(odd) {
+            background: #f8f9fa;
+            margin-left: -10px;
+            padding-left: 35px;
+            border-radius: 5px;
+        }
+
+        .emoji {
+            font-size: 1.8em;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .cronograma-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-section {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Cronograma de Inglês B2 → C1</h1>
+            <p>Seu guia semanal de estudos para dominar o inglês avançado</p>
+        </div>
+
+        <div class="filter-section">
+            <button class="filter-btn active" onclick="mostrarTodos()">Ver Tudo</button>
+            <button class="filter-btn" onclick="filtrarDia(0)">Segunda</button>
+            <button class="filter-btn" onclick="filtrarDia(1)">Terça</button>
+            <button class="filter-btn" onclick="filtrarDia(2)">Quarta</button>
+            <button class="filter-btn" onclick="filtrarDia(3)">Quinta</button>
+            <button class="filter-btn" onclick="filtrarDia(4)">Sexta</button>
+            <button class="filter-btn" onclick="filtrarDia(5)">Sábado</button>
+            <button class="filter-btn" onclick="filtrarDia(6)">Domingo</button>
+        </div>
+
+        <div class="content">
+            <div class="cronograma-grid" id="cronogramaGrid"></div>
+        </div>
+
+        <div class="footer">
+            <p>💡 Dica: Clique nos botões acima para filtrar por dia ou veja o cronograma completo</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">Criado para melhorar seu aprendizado de inglês de forma estruturada e consistente</p>
+        </div>
+    </div>
+
+    <script>
+        const cronograma = {
+            "Segunda-feira": {
+                emoji: "📖",
+                atividades: [
+                    "Leitura + vocabulário:",
+                    "Artigo (BBC / The Guardian) 20 min",
+                    "Anotar collocations + linking words 15m",
+                    "Resumir o texto em 5-6 linhas em inglês 10m"
+                ]
+            },
+            "Terça-feira": {
+                emoji: "✍️",
+                atividades: [
+                    "Escrita (opinião)",
+                    "Escrever texto curto (120-150 palavras) 20m",
+                    "Revisar (tempo verbal, conectores, clareza) 15m",
+                    "(Tema: atualidades, trabalho, tecnologia)"
+                ]
+            },
+            "Quarta-feira": {
+                emoji: "🎧",
+                atividades: [
+                    "Listening + fala",
+                    "TED Talk/entrevista 20m",
+                    "Explicar o tema em voz alta (2-3min) 15m",
+                    "Repetir usando vocabulário mais formal 10m"
+                ]
+            },
+            "Quinta-feira": {
+                emoji: "🧠",
+                atividades: [
+                    "Gramática de precisão",
+                    "1 tópico avançado (conditionals, inversion) 20m",
+                    "Transformar frases B2 → C1 15m",
+                    "Criar 5 frases próprias 10m"
+                ]
+            },
+            "Sexta-feira": {
+                emoji: "📝",
+                atividades: [
+                    "Escrita formal",
+                    "E-mail, crítica, relatório curto 30m",
+                    "Revisar estrutura, tom, vocabulário 15m"
+                ]
+            },
+            "Sábado": {
+                emoji: "🗣️",
+                atividades: [
+                    "Fluência + revisão",
+                    "Prática de fala (monólogo ou com parceiro) 30m",
+                    "Revisar pontos fracos da semana 15m"
+                ]
+            },
+            "Domingo": {
+                emoji: "🎬",
+                atividades: [
+                    "Input leve",
+                    "Filme, série ou documentário (sem legenda PT)",
+                    "Anotar novas palavras/expressões"
+                ]
+            }
+        };
+
+        function renderCronograma() {
+            const grid = document.getElementById('cronogramaGrid');
+            grid.innerHTML = '';
+            
+            Object.entries(cronograma).forEach((entry, index) => {
+                const [dia, dados] = entry;
+                const card = document.createElement('div');
+                card.className = 'dia-card';
+                card.id = `dia-${index}`;
+                
+                let atividades = '';
+                dados.atividades.forEach(atividade => {
+                    atividades += `<li class="atividade-item">${atividade}</li>`;
+                });
+                
+                card.innerHTML = `
+                    <div class="dia-titulo">
+                        <span class="dia-numero">${index + 1}</span>
+                        <span class="emoji">${dados.emoji}</span>
+                        <h2>${dia}</h2>
+                    </div>
+                    <ul class="atividades-list">
+                        ${atividades}
+                    </ul>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function filtrarDia(index) {
+            const cards = document.querySelectorAll('.dia-card');
+            cards.forEach((card, i) => {
+                if (i === index) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+            
+            // Atualizar botões ativos
+            document.querySelectorAll('.filter-btn').forEach((btn, i) => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function mostrarTodos() {
+            const cards = document.querySelectorAll('.dia-card');
+            cards.forEach(card => {
+                card.classList.remove('hidden');
+            });
+            
+            // Atualizar botões ativos
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Renderizar ao carregar a página
+        renderCronograma();
+    </script>
+</body>
+</html>
